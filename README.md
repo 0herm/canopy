@@ -16,7 +16,6 @@
   <img src="https://img.shields.io/badge/Next.js-599459?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
   <img src="https://img.shields.io/badge/React-599459?style=flat-square&logo=react&logoColor=white" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-599459?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-599459?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/Bun-599459?style=flat-square&logo=bun&logoColor=white" alt="Bun" />
   <img src="https://img.shields.io/badge/Varnish-599459?style=flat-square&logo=varnish&logoColor=white" alt="Varnish" />
   <img src="https://img.shields.io/badge/Docker-599459?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
@@ -28,12 +27,12 @@
 
 ### ✨ Features
 
-- **Get to know me.** A landing page and personal section covering who I am and what I'm into.
+- **What I do.** Pentest labs, alert triage, security procedures and infrastructure, shown in the tools I use.
 - **The path so far.** A timeline of work and education, with the highlights of each role.
-- **What I work with.** A technical-skills overview, straight from my CV.
+- **What I study.** The security courses behind the work, from malware analysis to infrastructure as code.
 - **Say hi.** A contact section with links to GitHub, LinkedIn, and email.
 - **Pick your language.** The whole site is bilingual, English and Norwegian, with a one-tap toggle.
-- **Light or dark.** A theme toggle for whichever you prefer.
+- **Dark by design.** One dark theme, built with a design kit served from `public/assets`.
 - **Fast and self-hosted.** Built with Next.js, cached behind Varnish, and shipped as a Docker container on my own server.
 
 ### 🐳 Install with Docker

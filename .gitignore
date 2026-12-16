@@ -42,6 +42,7 @@ next-env.d.ts
 
 # text
 /public/dictionaries/*
+/public/share.jpg
 
 # images
 /public/images/projects/*
