@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "bun --bun next dev",
     "build": "bun --bun next build",
-    "deploy": "bun run build && bunx wrangler deploy",
+    "deploy": "bun run build && wrangler deploy",
     "lint": "eslint ./src",
     "lint:fix": "eslint ./src --fix"
   },
@@ -24,6 +24,7 @@
     "@types/react-dom": "19.2.3",
     "eslint": "^9.39.4",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.59.3"
+    "typescript-eslint": "^8.59.3",
+    "wrangler": "4.173.1"
   }
 }
