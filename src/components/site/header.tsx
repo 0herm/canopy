@@ -1,4 +1,3 @@
-import LangToggle from '@components/langtoggle/langToggle'
 import { navCardWindow } from '@components/mocks'
 import type { Dict } from '@utils/dict'
 
@@ -49,7 +48,7 @@ export default function Header({ lang, text, mail, github, name }: HeaderProps) 
                     <div className='nav__item'><a className='nav__link' href='#path'>{nav.experience}</a></div>
                 </nav>
                 <div className='nav__actions'>
-                    <LangToggle lang={lang} label={text.ui.switchLanguage} text={text.ui.language} />
+                    <a className='nav__link nav__lang' href={lang === 'no' ? '/en' : '/'} hrefLang={lang === 'no' ? 'en' : 'no'} aria-label={text.ui.switchLanguage}>{text.ui.language}</a>
                     <a className='nav__link' href={github}>{text.ui.github}</a>
                     <a className='btn btn--primary' href={`mailto:${mail}`}>{text.ui.email}</a>
                 </div>

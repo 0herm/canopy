@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import { Gabarito, Figtree, DM_Mono } from 'next/font/google'
 import KitScripts from '@components/kit/kitScripts'
-import { getDict } from '@utils/dict'
+import { getMeta } from '@utils/dict'
 
 const gabarito = Gabarito({ subsets: ['latin'], variable: '--f-gabarito', display: 'swap' })
 const figtree = Figtree({ subsets: ['latin'], variable: '--f-figtree', display: 'swap' })
@@ -14,16 +14,7 @@ const styles = [
     'ui/checklist/fragment.css', 'ui/terminal-run/fragment.css', 'diagrams/diagram.css',
 ]
 
-export async function generateMetadata(): Promise<Metadata> {
-    const { text, personal } = await getDict()
-    return {
-        metadataBase: new URL(personal.site),
-        title: text.meta.title,
-        description: text.meta.description,
-        openGraph: { type: 'website', title: text.meta.title, description: text.meta.share, images: ['/share.jpg'] },
-        twitter: { card: 'summary_large_image' },
-    }
-}
+export const metadata: Metadata = getMeta('no')
 
 export const viewport: Viewport = {
     themeColor: '#18191b',
@@ -32,12 +23,10 @@ export const viewport: Viewport = {
     viewportFit: 'cover',
 }
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-    const { lang } = await getDict()
-
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html
-            lang={lang}
+            lang='no'
             data-type='software'
             data-radius='sharp'
             data-ground='sand'

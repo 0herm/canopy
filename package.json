@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "bun --bun next dev",
     "build": "bun --bun next build",
-    "start": "PORT=3001 bun --bun next start",
+    "deploy": "bun run build && bunx wrangler deploy",
     "lint": "eslint ./src",
     "lint:fix": "eslint ./src --fix"
   },

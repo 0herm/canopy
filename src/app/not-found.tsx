@@ -1,7 +1,7 @@
 import { getDict } from '@utils/dict'
 
-export default async function NotFound() {
-    const { text } = await getDict()
+export default function NotFound() {
+    const { text } = getDict('no')
 
     return (
         <main id='top'>

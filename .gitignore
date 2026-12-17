@@ -41,8 +41,10 @@ yarn-error.log*
 next-env.d.ts
 
 # text
-/public/dictionaries/*
+/dictionaries/*
 /public/share.jpg
 
 # images
 /public/images/projects/*
+# wrangler
+.wrangler

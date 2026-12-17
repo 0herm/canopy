@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-    output: 'standalone',
+    output: 'export',
     env: {
         version: process.env.npm_package_version,
     },

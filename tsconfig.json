@@ -33,7 +33,7 @@
         "./src/app/*"
       ],
       "@dictionaries/*": [
-        "./public/dictionaries/*"
+        "./dictionaries/*"
       ],
       "@config": [
         "./constants.ts"

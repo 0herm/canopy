@@ -9,25 +9,20 @@ COPY . .
 RUN bun run lint
 RUN bun run build
 
-# Runtime
-FROM oven/bun:alpine
-WORKDIR /app
+# Runtime: the same static files the Cloudflare Worker serves
+FROM caddy:alpine
+COPY --from=builder /app/out /srv
+COPY <<'CADDY' /etc/caddy/Caddyfile
+:3000 {
+	root * /srv
+	try_files {path} {path}.html
+	file_server
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
+CADDY
 
-RUN apk add --no-cache varnish \
-    && addgroup -S app && adduser -S app -G app
-
-COPY --from=builder --chown=app:app /app/.next/standalone ./
-COPY --from=builder --chown=app:app /app/.next/static ./.next/static
-COPY --from=builder --chown=app:app /app/public ./public
-
-COPY default.vcl /etc/varnish/default.vcl
-
-RUN chown app:app /etc/varnish
-RUN chown app:app /var/lib/varnish
-USER app
-
-ENV HOSTNAME=0.0.0.0
-ENV PORT=3001
+USER nobody
 EXPOSE 3000
-
-CMD ["sh", "-c", "varnishd -a :3000 -f /etc/varnish/default.vcl -s malloc,1g & bun server.js"]
